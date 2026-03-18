@@ -1,0 +1,212 @@
+/* 全体レイアウト */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* タイトル */
+h2, h3 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+/* 選択肢ボタン */
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.options button {
+  padding: 16px 0;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: all 0.2s ease, transform 0.1s ease;
+}
+
+.options button:hover {
+  background-color: #f0f4ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.options button:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+}
+
+.options button.selected {
+  background-color: #1976d2;
+  color: #fff;
+  border-color: #1976d2;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.16);
+}
+
+.options button.selected:hover,
+.options button.selected:active {
+  background-color: #1976d2;
+  transform: none;
+  cursor: default;
+}
+
+/* ナビゲーションボタン */
+.navigation {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.navigation button {
+  padding: 12px 0;
+  width: 160px;
+  border: none;
+  border-radius: 12px;
+  background-color: #1976d2;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.navigation button:hover {
+  background-color: #125aa0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.navigation button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* See Results ボタン */
+.see-results-container {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.see-results-container button {
+  padding: 16px 0;
+  width: 200px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+/* 未回答時 */
+.see-results-container button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  color: #666;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* 全問回答済み時 */
+.see-results-container button.active {
+  background-color: #ff9800; /* 他のボタンと違う色で強調 */
+  color: #fff;
+}
+
+.see-results-container button.active:hover {
+  background-color: #fb8c00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* 結果ページ */
+.result-page {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 16px;
+  color: #333;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.result-page button {
+  margin-top: 20px;
+  padding: 14px 0;
+  width: 200px;
+  border-radius: 12px;
+  border: none;
+  background-color: #1976d2;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.result-page button:hover {
+  background-color: #125aa0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* スタートページボタン */
+.start-page button {
+  display: block;
+  margin: 20px auto;
+  padding: 16px 0;
+  width: 200px;
+  border-radius: 12px;
+  border: none;
+  background-color: #1976d2;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.start-page button:hover {
+  background-color: #125aa0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 500px) {
+  /* 選択肢ボタンを幅90%に */
+  .options button,
+  .navigation button,
+  .see-results-container button,
+  .start-page button,
+  .result-page button {
+    width: 90%;
+    max-width: none;
+  }
+
+  /* ナビゲーションを縦並びに変更 */
+  .navigation {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
